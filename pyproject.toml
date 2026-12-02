@@ -5,7 +5,6 @@ description = "Format-neutral bulk document acquisition, processing, segmentatio
 requires-python = ">=3.12,<3.13"
 dependencies = [
     "spicy-docs==0.85.0+readers.20261202.11",
-    "spicy-docs-citations==1.1.0",
     "duckdb>=1.5.5,<2",
     # DuckDB's Python TIMESTAMPTZ fetch needs this without the optional Dagster extra.
     "pytz>=2026,<2027",
@@ -52,6 +51,8 @@ dagster = [
 ]
 [dependency-groups]
 dev = [
+    # Bind the vendored runtime dependency of SpicyDocs in the workspace lock.
+    "spicy-docs-citations==1.1.0",
     # Exercise the source adapter and retained Parquet example against the same
     # provider wheel. DuckDB and Arrow also power retained record storage.
     "spicy-docs[public-table]==0.85.0+readers.20261202.11",

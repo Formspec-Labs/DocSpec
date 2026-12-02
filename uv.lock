@@ -586,7 +586,6 @@ dependencies = [
     { name = "pytz" },
     { name = "rulespec-artifacts" },
     { name = "spicy-docs" },
-    { name = "spicy-docs-citations" },
 ]
 
 [package.optional-dependencies]
@@ -620,6 +619,7 @@ dev = [
     { name = "pytest" },
     { name = "ruff" },
     { name = "spicy-docs", extra = ["public-table"] },
+    { name = "spicy-docs-citations" },
 ]
 
 [package.metadata]
@@ -639,7 +639,6 @@ requires-dist = [
     { name = "spicy-docs", extras = ["pdf", "pdf-apple"], marker = "extra == 'ocr'", path = "vendor/spicy_docs-0.85.0+readers.20261202.11-py3-none-any.whl" },
     { name = "spicy-docs", extras = ["pdf", "pdf-docling", "pdf-mlx"], marker = "extra == 'ocr-vlm'", path = "vendor/spicy_docs-0.85.0+readers.20261202.11-py3-none-any.whl" },
     { name = "spicy-docs", extras = ["pdf-pypdf"], marker = "extra == 'pdf'", path = "vendor/spicy_docs-0.85.0+readers.20261202.11-py3-none-any.whl" },
-    { name = "spicy-docs-citations", path = "vendor/spicy_docs_citations-1.1.0-py3-none-any.whl" },
     { name = "tiktoken", marker = "extra == 'tokens'", specifier = ">=0.7,<1" },
 ]
 provides-extras = ["ocr", "ocr-vlm", "http", "s3", "tokens", "pdf", "dagster"]
@@ -651,6 +650,7 @@ dev = [
     { name = "pytest" },
     { name = "ruff", specifier = ">=0.12,<0.13" },
     { name = "spicy-docs", extras = ["public-table"], path = "vendor/spicy_docs-0.85.0+readers.20261202.11-py3-none-any.whl" },
+    { name = "spicy-docs-citations", path = "vendor/spicy_docs_citations-1.1.0-py3-none-any.whl" },
 ]
 
 [[package]]
