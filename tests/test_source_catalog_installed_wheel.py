@@ -21,11 +21,12 @@ from pathlib import Path
 import docspec
 
 ROOT = Path(__file__).resolve().parents[1]
-RULESPEC_VERSION = "1.1.2"
+RULESPEC_VERSION = "1.1.3"
 RULESPEC_WHEEL = ROOT / "vendor" / f"rulespec_artifacts-{RULESPEC_VERSION}-py3-none-any.whl"
-RULESPEC_WHEEL_SHA256 = "7d547cd432b1d533b93dcfd3802e4a0e179de6e89301fd6faa8bb917b99830ef"
+RULESPEC_WHEEL_SHA256 = "c551f489c54ef912fdc33fb056d37e5f079bbeb1a8cb4e6f6e52844aecb333ca"
 PROVIDER = json.loads((ROOT / "vendor/spicy_docs.json").read_text(encoding="utf-8"))
 SPICY_DOCS_WHEEL = ROOT / "vendor" / PROVIDER["filename"]
+SPICY_DOCS_CITATIONS_WHEEL = ROOT / "vendor" / "spicy_docs_citations-1.1.0-py3-none-any.whl"
 SPICY_DOCS_VERSION = PROVIDER["version"]
 SPICY_DOCS_WHEEL_SHA256 = PROVIDER["sha256"]
 SPICY_DOCS_REVISION = PROVIDER["sourceRevision"]
@@ -66,6 +67,7 @@ def test_installed_wheels_cover_source_kinds_reuse_and_independent_admission(
     wheelhouse.mkdir(parents=True)
     runtime_rulespec = shutil.copy2(RULESPEC_WHEEL, wheelhouse / RULESPEC_WHEEL.name)
     runtime_spicy_docs = shutil.copy2(SPICY_DOCS_WHEEL, wheelhouse / SPICY_DOCS_WHEEL.name)
+    runtime_citations = shutil.copy2(SPICY_DOCS_CITATIONS_WHEEL, wheelhouse / SPICY_DOCS_CITATIONS_WHEEL.name)
     runtime_docspec = shutil.copy2(docspec_wheel, wheelhouse / docspec_wheel.name)
     environment = runtime_root / "environment"
     create = subprocess.run(
@@ -85,6 +87,7 @@ def test_installed_wheels_cover_source_kinds_reuse_and_independent_admission(
             "--python",
             str(environment_python),
             str(runtime_rulespec),
+            str(runtime_citations),
             str(runtime_spicy_docs),
             str(runtime_docspec),
         ],
@@ -127,7 +130,7 @@ def test_installed_wheels_cover_source_kinds_reuse_and_independent_admission(
     # Keep the core/reader-only absence checks above, and reuse this wheel/env.
     install_tables = subprocess.run(
         [uv, "pip", "install", "--python", str(environment_python),
-         str(runtime_rulespec), f"{runtime_spicy_docs}[public-table]"],
+         str(runtime_rulespec), str(runtime_citations), f"{runtime_spicy_docs}[public-table]"],
         cwd=tmp_path, capture_output=True, check=False, text=True,
     )
     assert install_tables.returncode == 0, install_tables.stderr
@@ -142,7 +145,8 @@ def test_installed_wheels_cover_source_kinds_reuse_and_independent_admission(
     # The reader-only check above stays independent of acquisition. This next
     # fixture explicitly chooses the existing HTTP extra for its body fetch.
     install_http = subprocess.run(
-        [uv, "pip", "install", "--python", str(environment_python), str(runtime_rulespec), f"{runtime_docspec}[http]"],
+        [uv, "pip", "install", "--python", str(environment_python),
+         str(runtime_rulespec), str(runtime_citations), f"{runtime_docspec}[http]"],
         cwd=tmp_path, capture_output=True, check=False, text=True,
     )
     assert install_http.returncode == 0, install_http.stderr
@@ -205,6 +209,7 @@ def test_installed_wheels_cover_source_kinds_reuse_and_independent_admission(
             "--python",
             str(verify_python),
             str(runtime_rulespec),
+            str(runtime_citations),
             str(runtime_spicy_docs),
             str(runtime_docspec),
         ],

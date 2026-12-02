@@ -54,12 +54,13 @@ def test_provider_example_uses_installed_packages_and_replays_offline(
     wheels.mkdir()
     docspec = Path(shutil.copy2(docspec_wheel, wheels))
     spicy_docs = Path(shutil.copy2(provider, wheels))
-    rulespec = Path(shutil.copy2(ROOT / "vendor/rulespec_artifacts-1.1.2-py3-none-any.whl", wheels))
+    rulespec = Path(shutil.copy2(ROOT / "vendor/rulespec_artifacts-1.1.3-py3-none-any.whl", wheels))
+    citations = Path(shutil.copy2(ROOT / "vendor/spicy_docs_citations-1.1.0-py3-none-any.whl", wheels))
     venv = tmp_path / "environment"
     run([uv, "venv", "--python", sys.executable, venv])
     python = venv / "bin/python"
     provider_requirement = str(spicy_docs) + (f"[{provider_extra}]" if provider_extra else "")
-    run([uv, "pip", "install", "--python", python, rulespec, docspec, provider_requirement, "pytest"])
+    run([uv, "pip", "install", "--python", python, rulespec, citations, docspec, provider_requirement, "pytest"])
     run([uv, "pip", "check", "--python", python])
     examples = tmp_path / "examples"
     examples.mkdir()

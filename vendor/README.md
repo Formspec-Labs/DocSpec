@@ -5,11 +5,11 @@ annual-CFR and FEC metadata tests use one wheel. `spicy_docs.json` records its
 version, source revision and SHA-256; `pyproject.toml` and `uv.lock` select that
 same file. These dependency wheels are not bundled inside DocSpec's built wheel.
 
-The current wheel is the SpicyDocs 0.54.0 release: `sourceRevision` is its
-release commit, and a wheel built from a clean archive of that commit
-reproduces the bytes the manifest pins. It carries the shared OCR readers and
-the native ETL source readers. It is vendored here, not uploaded to a package
-index.
+The current SpicyDocs wheel is `0.85.0+readers.20261202.11`, built from
+the commit recorded in `sourceRevision`. It carries the shared OCR and
+native source readers and requires the vendored SpicyDocs Citations
+`1.1.0` and Rulespec Artifacts `1.1.3` wheels. Supply all three wheels
+when installing a built DocSpec wheel in a fresh environment.
 
 When accepting a new SpicyDocs release, replace the wheel and manifest, update
 the package pin and lock, and run the source-catalog, GovInfo bill/CFR, FEC and

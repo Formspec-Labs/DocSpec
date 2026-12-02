@@ -147,15 +147,15 @@ To reproduce CI's installed-wheel check in an empty environment:
 ```sh
 wheel_check=$(mktemp -d)
 uv venv --python 3.12 "$wheel_check/venv"
-uv pip install --python "$wheel_check/venv/bin/python" vendor/rulespec_artifacts-*.whl vendor/spicy_docs-*.whl dist/docspec-*.whl
+uv pip install --python "$wheel_check/venv/bin/python" vendor/rulespec_artifacts-*.whl vendor/spicy_docs_citations-*.whl vendor/spicy_docs-*.whl dist/docspec-*.whl
 "$wheel_check/venv/bin/python" -c 'import docspec'
 "$wheel_check/venv/bin/docspec" --help
 ```
 
 Use a clean `dist/` containing the wheel being reviewed. Supply the vendored
-Rulespec Artifacts and SpicyDocs wheels explicitly: these pinned dependencies are not available
-from the public package index, and `uv` source overrides do not travel inside
-the built DocSpec wheel. The focused
+Rulespec Artifacts, SpicyDocs Citations, and SpicyDocs wheels explicitly.
+Installing the built DocSpec wheel does not apply the checkout’s `uv` source
+overrides. The focused
 `tests/test_source_catalog_installed_wheel.py` also exercises catalog behavior
 from an installed package. For live service checks, inspect the specific test's
 configuration first and explicitly select it with `pytest -m integration`;
@@ -174,8 +174,8 @@ uv pip install --python "$wheel_check/venv/bin/python" \
   --find-links dist --find-links vendor 'docspec==0.13.0'
 ```
 
-Outside the checkout, supply the DocSpec, Rulespec Artifacts and SpicyDocs wheels
-from the same checked build; `vendor/` holds the dependency wheels. `uv sync`
+Outside the checkout, supply the DocSpec wheel and the matching Rulespec
+Artifacts, SpicyDocs Citations, and SpicyDocs wheels from `vendor/`. `uv sync`
 selects the required reader automatically. Package pins identify code; source
 artifact pins identify the data a catalog reads.
 

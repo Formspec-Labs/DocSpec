@@ -1,7 +1,7 @@
 {
-  "filename": "spicy_docs-0.54.0-py3-none-any.whl",
-  "version": "0.54.0",
-  "sha256": "c17f7b36b6a6756e7475e6b50d21e172b1ab69ef21fd2255ed4a2c3539f27bae",
-  "sourceRevision": "ae2c71ee55388d4218a5cd8c14c695f7f174067a",
-  "sourceState": "Release commit; wheel rebuilt byte-identical from a clean archive of it, not uploaded to an index"
+  "filename": "spicy_docs-0.85.0+readers.20261202.11-py3-none-any.whl",
+  "version": "0.85.0+readers.20261202.11",
+  "sha256": "8e67083bdbc568b1f0c2cf78905f21e8fb710487b21f7adc31e56c54d7408d96",
+  "sourceRevision": "76bc9548a7ea006499fe6e53ef8bae6ab5552246",
+  "sourceState": "Local SpicyDocs refactor/reconcile-citation-parsing rebased on main with spicy-docs-citations==1.1.0."
 }

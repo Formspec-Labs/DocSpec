@@ -38,11 +38,12 @@ def test_bill_example_uses_installed_provider_and_reprocesses_offline(tmp_path, 
     with zipfile.ZipFile(docspec) as archive:
         assert not any(name.startswith("spicy_docs/") or name.endswith(".whl") for name in archive.namelist())
     spicy_docs = Path(shutil.copy2(provider, wheels / provider.name))
-    rulespec = Path(shutil.copy2(ROOT / "vendor/rulespec_artifacts-1.1.2-py3-none-any.whl", wheels))
+    rulespec = Path(shutil.copy2(ROOT / "vendor/rulespec_artifacts-1.1.3-py3-none-any.whl", wheels))
+    citations = Path(shutil.copy2(ROOT / "vendor/spicy_docs_citations-1.1.0-py3-none-any.whl", wheels))
     venv = tmp_path / "environment"
     run([uv, "venv", "--python", sys.executable, venv])
     python = venv / "bin/python"
-    run([uv, "pip", "install", "--python", python, rulespec, docspec,
+    run([uv, "pip", "install", "--python", python, rulespec, citations, docspec,
          str(spicy_docs) + "[acquisition]"])
     run([uv, "pip", "check", "--python", python])
     examples = tmp_path / "examples"
