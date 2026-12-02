@@ -5,7 +5,7 @@ each row's normalization, selection and topic interpretations as evidence.
 Covers stable repeated-value indices in diagnostics, separate row families selected from one source system,
 malformed or mixed metadata values retained without aborting neighbors, explicit dispositions for missing
 required metadata or renditions, rendition preference recording every offer, the Federal Register policy
-requiring its current schema version, topic recovery only with evidence, and an observed crawl not claiming
+requiring a supported schema version, topic recovery only with evidence, and an observed crawl not claiming
 source completeness.
 """
 
@@ -387,50 +387,57 @@ def test_publisher_xml_is_selected_when_offered_with_html_as_an_absent_xml_alter
     assert preference["families"][-1]["offeredRenditionIds"] == (f"{identity}/pdf",)
 
 
-def test_federal_register_policy_reads_both_schemas_and_rejects_earlier_policy():
+def test_federal_register_policy_reads_supported_schemas_and_rejects_earlier_policy():
     policy = FederalRegisterCatalogPolicy(_FEDERAL_REGISTER_SOURCE)
-    assert [selector.schema_version for selector in policy.universe_inputs] == ["1.1", "1.2"]
-    assert policy.policy_version == "1.3.0"
+    assert [selector.schema_version for selector in policy.universe_inputs] == ["1.1", "1.2", "1.3"]
+    assert policy.policy_version == "1.4.0"
     assert FederalRegisterCatalogPolicy.from_member(policy.to_member()) == policy
-    prior = policy.to_member() | {"policyVersion": "1.0.0"}
+    prior = policy.to_member() | {"policyVersion": "1.3.0"}
     with pytest.raises(ValueError, match="installed policy version"):
         FederalRegisterCatalogPolicy.from_member(prior)
 
 
-def test_a_schema_1_2_release_reads_as_1_1_does_and_keeps_its_added_fields(tmp_path: Path) -> None:
-    """SpicyDocs 0.54.0 states Federal Register schema 1.2: five added fields, no earlier field changed."""
-    added = {
+def test_newer_schema_releases_read_as_1_1_does_and_keep_added_fields(tmp_path: Path) -> None:
+    added_in_1_2 = {
         "action": "Final rule.",
         "correction_of": None,
         "corrections": [],
         "significant": False,
         "regulations_dot_gov_info": {"docket_id": "EPA-HQ-2026-0001"},
     }
-    newer = record("2026-00001") | {"schemaVersion": "1.2"}
-    newer["record"] = newer["record"] | added
-    builds = {
-        version: build(tmp_path / version, FakeSource(description(), (source_record,), renditions("2026-00001")))
-        for version, source_record in (("1.1", record("2026-00001")), ("1.2", newer))
+    added_in_1_3 = {
+        "president": {"identifier": "joe-biden", "name": "Joe Biden"},
+        "disposition_notes": "Supersedes prior note.",
+        "executive_order_notes": "E.O. history text.",
     }
-    items = {
-        version: next(SourceCatalogArtifactReader(store, producer=producer()).open_snapshot(result.reference).items)
-        for version, (store, result) in builds.items()
-    }
+    added_by_version = {"1.1": {}, "1.2": added_in_1_2, "1.3": added_in_1_2 | added_in_1_3}
+    items: dict[str, SourceCatalogItem] = {}
+    identity = "2026-00001"
+    for version, added in added_by_version.items():
+        native = record(identity) | {"schemaVersion": version}
+        native["record"] |= added
+        store, result = build(tmp_path / version, FakeSource(description(), (native,), renditions(identity)))
+        snapshot = SourceCatalogArtifactReader(store, producer=producer()).open_snapshot(result.reference)
+        items[version] = next(snapshot.items)
 
-    assert items["1.2"].disposition is CatalogDisposition.SELECTED
-    assert items["1.2"].normalized_metadata == items["1.1"].normalized_metadata
-    assert items["1.2"].selection == items["1.1"].selection
-    (facts,) = items["1.2"].source_native_facts
-    assert facts["schemaVersion"] == "1.2"
-    # Read back frozen, as every retained array is.
-    assert {name: facts["fields"][name] for name in added} == added | {"corrections": ()}
+    baseline = items["1.1"]
+    for version in ("1.2", "1.3"):
+        item = items[version]
+        assert item.disposition is CatalogDisposition.SELECTED
+        assert item.normalized_metadata == baseline.normalized_metadata
+        assert item.selection == baseline.selection
+        (facts,) = item.source_native_facts
+        assert facts["schemaVersion"] == version
+        # The reader freezes retained arrays as tuples.
+        expected = added_by_version[version] | {"corrections": ()}
+        assert {name: facts["fields"][name] for name in expected} == expected
 
 
 def test_a_release_in_a_schema_version_the_policy_does_not_read_is_refused_not_emptied(tmp_path: Path) -> None:
     """Rows are staged under the version they state; a policy that never reads it used to publish zero items."""
     unread = record("2026-00001") | {"schemaVersion": "1.0"}
 
-    with pytest.raises(IntegrityError, match=r"schema version 1\.0 .* does not read \(it reads 1\.1, 1\.2\)"):
+    with pytest.raises(IntegrityError, match=r"schema version 1\.0 .* does not read \(it reads 1\.1, 1\.2, 1\.3\)"):
         build(tmp_path, FakeSource(description(), (unread,), renditions("2026-00001")))
 
     assert not [path for path in tmp_path.iterdir() if path.name != ".staging"]

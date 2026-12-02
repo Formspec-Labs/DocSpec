@@ -40,11 +40,11 @@ from docspec.ports.source_catalog import (
 )
 
 _RENDITION_ORDER = ("full_text_xml_url", "body_html_url", "html_url", "pdf_url")
-#: SpicyDocs source schema 1.2 (0.54.0, commit 079b2ea) adds five fields to 1.1 and changes no earlier field or the
-#: record identity, so one policy reads both: a release states one version for all its rows, the normalization reads
-#: only fields both versions carry, and the new fields stay verbatim in the item's native facts. Sealed 1.1 releases
-#: stay readable.
-FEDERAL_REGISTER_SOURCE_SCHEMA_VERSIONS = ("1.1", "1.2")
+#: SpicyDocs source schema 1.3 (spicy-docs commit 13653d20) adds the nullable fields president,
+#: disposition_notes, and executive_order_notes. Earlier fields and record identity stay the same,
+#: so sealed 1.1 and 1.2 releases stay readable. Normalization uses fields common to all three
+#: versions, and added fields stay verbatim in the item's native facts.
+FEDERAL_REGISTER_SOURCE_SCHEMA_VERSIONS = ("1.1", "1.2", "1.3")
 _NORMALIZED_FIELDS = (
     "title",
     "agencies",
@@ -130,7 +130,7 @@ class FederalRegisterCatalogPolicy:
     _policy_digest: str | None = field(default=None, init=False, repr=False, compare=False)
 
     policy_id = "urn:docspec:catalog-policy:federal-register:1"
-    policy_version = "1.3.0"
+    policy_version = "1.4.0"
 
     @property
     def universe_inputs(self) -> tuple[SourceInputSelector, ...]:

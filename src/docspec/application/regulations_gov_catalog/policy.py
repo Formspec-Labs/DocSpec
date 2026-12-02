@@ -89,8 +89,8 @@ class RegulationsGovCatalogPolicy:
 
     def __post_init__(self) -> None:
         """Validate selectors, names, language, URL template and budget, sorting agency names."""
-        # The Federal Register lookup names the one schema version its release states; the Register's own policy
-        # reads both, and so does this join, which reads only fields both versions carry.
+        # The lookup names the Federal Register schema version declared by its release.
+        # The join uses fields common to every supported version.
         expected = (
             (self.document_input, _DOCUMENT_SCOPE, _DOCUMENT_SCHEMA, (_SCHEMA_VERSION,)),
             (self.docket_input, _DOCKET_SCOPE, _DOCKET_SCHEMA, (_SCHEMA_VERSION,)),

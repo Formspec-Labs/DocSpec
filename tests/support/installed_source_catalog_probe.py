@@ -516,7 +516,7 @@ def regulations_policy() -> RegulationsGovCatalogPolicy:
             "federal-register-documents",
             "federal-register-document",
             # The schema version the pinned SpicyDocs Federal Register profile publishes.
-            "1.2",
+            "1.3",
         ),
         {"EPA": "Environmental Protection Agency"},
         comment_input=SourceInputSelector(
