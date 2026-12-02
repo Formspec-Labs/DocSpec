@@ -4,7 +4,7 @@ version = "0.13.0"
 description = "Format-neutral bulk document acquisition, processing, segmentation, and release management"
 requires-python = ">=3.12,<3.13"
 dependencies = [
-    "spicy-docs==0.85.0+readers.20261202.12",
+    "spicy-docs==0.85.0+readers.20261202.13",
     "duckdb>=1.5.5,<2",
     # DuckDB's Python TIMESTAMPTZ fetch needs this without the optional Dagster extra.
     "pytz>=2026,<2027",
@@ -23,14 +23,14 @@ conflicts = [[{ extra = "dagster" }, { extra = "ocr-vlm" }]]
 
 [tool.uv.sources]
 rulespec-artifacts = { path = "vendor/rulespec_artifacts-1.1.3-py3-none-any.whl" }
-spicy-docs = { path = "vendor/spicy_docs-0.85.0+readers.20261202.12-py3-none-any.whl" }
+spicy-docs = { path = "vendor/spicy_docs-0.85.0+readers.20261202.13-py3-none-any.whl" }
 spicy-docs-citations = { path = "vendor/spicy_docs_citations-1.2.0-py3-none-any.whl" }
 
 [project.optional-dependencies]
 # Shared rendering and the local macOS OCR example; other backends remain caller-selected.
-ocr = ["spicy-docs[pdf,pdf-apple]==0.85.0+readers.20261202.12"]
+ocr = ["spicy-docs[pdf,pdf-apple]==0.85.0+readers.20261202.13"]
 # Local Docling VLM options; importing core DocSpec remains dependency-light.
-ocr-vlm = ["spicy-docs[pdf,pdf-docling,pdf-mlx]==0.85.0+readers.20261202.12"]
+ocr-vlm = ["spicy-docs[pdf,pdf-docling,pdf-mlx]==0.85.0+readers.20261202.13"]
 http = [
     "httpx>=0.27,<1",
 ]
@@ -41,7 +41,7 @@ tokens = [
     "tiktoken>=0.7,<1",
 ]
 pdf = [
-    "spicy-docs[pdf-pypdf]==0.85.0+readers.20261202.12",
+    "spicy-docs[pdf-pypdf]==0.85.0+readers.20261202.13",
 ]
 dagster = [
     "dagster>=1.13,<2",
@@ -55,7 +55,7 @@ dev = [
     "spicy-docs-citations==1.2.0",
     # Exercise the source adapter and retained Parquet example against the same
     # provider wheel. DuckDB and Arrow also power retained record storage.
-    "spicy-docs[public-table]==0.85.0+readers.20261202.12",
+    "spicy-docs[public-table]==0.85.0+readers.20261202.13",
     "httpx>=0.27,<1",
     "pytest",
     "ruff>=0.12,<0.13",
