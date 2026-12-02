@@ -110,7 +110,7 @@ def test_project_declares_shared_artifact_utilities_and_one_command() -> None:
         "path": "vendor/" + provider["filename"]
     }
     assert project["tool"]["uv"]["sources"]["spicy-docs-citations"] == {
-        "path": "vendor/spicy_docs_citations-1.1.0-py3-none-any.whl"
+        "path": "vendor/spicy_docs_citations-1.2.0-py3-none-any.whl"
     }
     assert set(project["tool"]["uv"]["sources"]) == {"rulespec-artifacts", "spicy-docs", "spicy-docs-citations"}
     assert project["project"]["scripts"] == {"docspec": "docspec.entrypoint:main"}
@@ -283,7 +283,7 @@ def test_installed_wheel_preserves_public_runtime_and_packaged_resources(tmp_pat
             "--python",
             str(environment_python),
             str(ROOT / "vendor" / "rulespec_artifacts-1.1.3-py3-none-any.whl"),
-            str(ROOT / "vendor" / "spicy_docs_citations-1.1.0-py3-none-any.whl"),
+            str(ROOT / "vendor" / "spicy_docs_citations-1.2.0-py3-none-any.whl"),
             str(ROOT / "vendor" / json.loads((ROOT / "vendor/spicy_docs.json").read_text())["filename"]),
             str(wheel),
         ],

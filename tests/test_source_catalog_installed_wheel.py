@@ -26,7 +26,7 @@ RULESPEC_WHEEL = ROOT / "vendor" / f"rulespec_artifacts-{RULESPEC_VERSION}-py3-n
 RULESPEC_WHEEL_SHA256 = "c551f489c54ef912fdc33fb056d37e5f079bbeb1a8cb4e6f6e52844aecb333ca"
 PROVIDER = json.loads((ROOT / "vendor/spicy_docs.json").read_text(encoding="utf-8"))
 SPICY_DOCS_WHEEL = ROOT / "vendor" / PROVIDER["filename"]
-SPICY_DOCS_CITATIONS_WHEEL = ROOT / "vendor" / "spicy_docs_citations-1.1.0-py3-none-any.whl"
+SPICY_DOCS_CITATIONS_WHEEL = ROOT / "vendor" / "spicy_docs_citations-1.2.0-py3-none-any.whl"
 SPICY_DOCS_VERSION = PROVIDER["version"]
 SPICY_DOCS_WHEEL_SHA256 = PROVIDER["sha256"]
 SPICY_DOCS_REVISION = PROVIDER["sourceRevision"]
