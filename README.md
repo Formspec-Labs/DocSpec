@@ -1,5 +1,8 @@
 # DocSpec
 
+> [!WARNING]
+> **Deprecated & Archived (2026-12-03):** This Python `DocSpec` (`0.13.0`) repository is archived and no longer maintained. Active dataset execution, custody, Iceberg storage, and immutable exports live in Rust **[Formspec-Labs/docspec-rs](https://github.com/Formspec-Labs/docspec-rs)**. `docs/pins/fork-generations.json` remains preserved read-only for historical `spicy-regs` retention pins.
+
 DocSpec builds document datasets whose inputs, processing results, and evidence
 can be inspected and reused. Build a source catalog, capture selected bytes,
 extract and segment documents, then run processors over retained inputs.
@@ -81,4 +84,4 @@ Normalized catalog dates remain strings whose format callers must check.
 Field provenance belongs to each field's `sourcePaths`; an item-level label
 does not establish where every field came from.
 
-Status: internal, unpublished; no license selected.
+Status: archived (superseded by Formspec-Labs/docspec-rs); read-only historical archive, no license selected.
